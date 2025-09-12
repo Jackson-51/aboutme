@@ -35,13 +35,49 @@ nav h2{
 
 nav .links{
     display:flex;
-    grid-gap:20px;
-    @media (max-width:600px) {
-        display:grid;
-        grid-template-columns:1fr 1fr;
-    }
+    grid-gap:15px;
+    position:relative;
+}
+nav .links i{
+    display: none;
+    color: white;
+    font-size: 20px;
 }
 
+@media (max-width:600px) {
+    nav .links i{
+    display: block;
+    }
+    nav .links i:active{
+        transform: scale(0.9);
+    }
+}
+nav .links .link-container{
+    display:flex;
+    grid-gap:15px;
+    overflow: hidden;
+    transition: all 0.5s linear;
+    @media (max-width:600px) {
+        display:grid;
+        grid-template-columns:100px;
+        position: absolute;
+        background-color:#17153B;
+        border-radius: 10px;
+        grid-gap:0;
+        right: -10em;
+        opacity: 0;
+        transition: all 0.3s linear;
+}
+}
+
+@media (max-width:600px) {
+    .link-container > *{
+        padding: 8px 10px;
+    }
+    .link-container > *:hover{
+        background-color: #201e58;
+    }
+}
 .links a{
     text-decoration:none;
     color:white;
@@ -50,7 +86,7 @@ nav .links{
 }
 
 .links a:hover{
-    color:#0000ee;
+    color:#bdbdbd;
 }
 
 .home{
